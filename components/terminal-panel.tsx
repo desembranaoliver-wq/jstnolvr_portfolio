@@ -63,11 +63,11 @@ export function TerminalPanel() {
 
   const submitQuestion = (rawQuestion: string) => {
     const typed = rawQuestion.trim();
+
     if (!typed) return;
 
     if (isGuideHelpRequest(typed)) {
-      setHistory((current): OutputLine[] => [
-        ...current,
+      const helpLines: OutputLine[] = [
         {
           prompt: PROMPT,
           text: typed,
@@ -77,7 +77,11 @@ export function TerminalPanel() {
           text: "Available guide questions are listed below.",
           tone: "muted",
         },
-      ].slice(-100));
+      ];
+
+      setHistory((current) =>
+        [...current, ...helpLines].slice(-100)
+      );
 
       setShowGuides(true);
       setQuestion("");
@@ -85,29 +89,40 @@ export function TerminalPanel() {
       const supported = isGuideQuestion(typed);
       const answer = getPortfolioAnswer(typed);
 
+      const questionLine: OutputLine = {
+        prompt: PROMPT,
+        text: typed,
+        tone: "accent",
+      };
+
       const answerLines: OutputLine[] = answer.map(
-        (text, index): OutputLine => ({
-          text,
-          tone:
-            supported && index === 0
-              ? "normal"
-              : supported
-                ? "muted"
-                : index === 0
-                  ? "error"
-                  : "muted",
-        })
+        (text, index) => {
+          let tone: OutputLine["tone"];
+
+          if (supported && index === 0) {
+            tone = "normal";
+          } else if (supported) {
+            tone = "muted";
+          } else if (index === 0) {
+            tone = "error";
+          } else {
+            tone = "muted";
+          }
+
+          return {
+            text,
+            tone,
+          };
+        }
       );
 
-      setHistory((current): OutputLine[] => [
-        ...current,
-        {
-          prompt: PROMPT,
-          text: typed,
-          tone: "accent",
-        },
-        ...answerLines,
-      ].slice(-100));
+      setHistory((current) =>
+        [
+          ...current,
+          questionLine,
+          ...answerLines,
+        ].slice(-100)
+      );
 
       setShowGuides(!supported);
       setQuestion("");
@@ -115,7 +130,8 @@ export function TerminalPanel() {
 
     requestAnimationFrame(() => {
       if (outputRef.current) {
-        outputRef.current.scrollTop = outputRef.current.scrollHeight;
+        outputRef.current.scrollTop =
+          outputRef.current.scrollHeight;
       }
 
       inputRef.current?.focus();
@@ -127,7 +143,9 @@ export function TerminalPanel() {
     submitQuestion(question);
   };
 
-  const beginResize = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const beginResize = (
+    event: ReactPointerEvent<HTMLDivElement>
+  ) => {
     event.preventDefault();
 
     const startY = event.clientY;
