@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -9,7 +8,6 @@ import {
   type PointerEvent as ReactPointerEvent,
   type KeyboardEvent,
 } from "react";
-
 import {
   Maximize2,
   Minimize2,
@@ -18,7 +16,6 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-
 import {
   getPortfolioAnswer,
   guideQuestionGroups,
@@ -38,11 +35,11 @@ const DEFAULT_TERMINAL_HEIGHT = 230;
 const initialHistory: OutputLine[] = [
   { text: "JSTN PORTFOLIO TERMINAL", tone: "muted" },
   {
-    text: "Choose a guide question below, or type the question exactly as shown.",
+    text: "Choose one of the listed questions or type it exactly as shown.",
     tone: "normal",
   },
   {
-    text: 'Type "help" to show the guide questions again.',
+    text: 'Type "help" to see the guide again.',
     tone: "muted",
   },
 ];
@@ -50,90 +47,66 @@ const initialHistory: OutputLine[] = [
 export function TerminalPanel() {
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState<OutputLine[]>(initialHistory);
-  const [showGuides, setShowGuides] = useState(true);
   const [isOpen, setIsOpen] = useState(true);
-  const [terminalHeight, setTerminalHeight] = useState(
-    DEFAULT_TERMINAL_HEIGHT
-  );
+  const [terminalHeight, setTerminalHeight] = useState(DEFAULT_TERMINAL_HEIGHT);
   const [isMaximized, setIsMaximized] = useState(false);
 
   const previousHeightRef = useRef(DEFAULT_TERMINAL_HEIGHT);
   const outputRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const appendHistory = (lines: OutputLine[]) => {
+    setHistory((current): OutputLine[] => [...current, ...lines].slice(-100));
+  };
+
   const submitQuestion = (rawQuestion: string) => {
     const typed = rawQuestion.trim();
-
     if (!typed) return;
+
+    const questionLine: OutputLine = {
+      prompt: PROMPT,
+      text: typed,
+      tone: "accent",
+    };
 
     if (isGuideHelpRequest(typed)) {
       const helpLines: OutputLine[] = [
+        questionLine,
         {
-          prompt: PROMPT,
-          text: typed,
-          tone: "accent",
-        },
-        {
-          text: "Available guide questions are listed below.",
+          text: "The guide questions remain listed above.",
           tone: "muted",
         },
       ];
-
-      setHistory((current) =>
-        [...current, ...helpLines].slice(-100)
-      );
-
-      setShowGuides(true);
-      setQuestion("");
+      appendHistory(helpLines);
     } else {
       const supported = isGuideQuestion(typed);
       const answer = getPortfolioAnswer(typed);
 
-      const questionLine: OutputLine = {
-        prompt: PROMPT,
-        text: typed,
-        tone: "accent",
-      };
+      const answerLines: OutputLine[] = answer.map((text, index): OutputLine => {
+        let tone: OutputLine["tone"];
 
-      const answerLines: OutputLine[] = answer.map(
-        (text, index) => {
-          let tone: OutputLine["tone"];
-
-          if (supported && index === 0) {
-            tone = "normal";
-          } else if (supported) {
-            tone = "muted";
-          } else if (index === 0) {
-            tone = "error";
-          } else {
-            tone = "muted";
-          }
-
-          return {
-            text,
-            tone,
-          };
+        if (supported && index === 0) {
+          tone = "normal";
+        } else if (supported) {
+          tone = "muted";
+        } else if (index === 0) {
+          tone = "error";
+        } else {
+          tone = "muted";
         }
-      );
 
-      setHistory((current) =>
-        [
-          ...current,
-          questionLine,
-          ...answerLines,
-        ].slice(-100)
-      );
+        return { text, tone };
+      });
 
-      setShowGuides(!supported);
-      setQuestion("");
+      appendHistory([questionLine, ...answerLines]);
     }
+
+    setQuestion("");
 
     requestAnimationFrame(() => {
       if (outputRef.current) {
-        outputRef.current.scrollTop =
-          outputRef.current.scrollHeight;
+        outputRef.current.scrollTop = outputRef.current.scrollHeight;
       }
-
       inputRef.current?.focus();
     });
   };
@@ -143,69 +116,39 @@ export function TerminalPanel() {
     submitQuestion(question);
   };
 
-  const beginResize = (
-    event: ReactPointerEvent<HTMLDivElement>
-  ) => {
+  const beginResize = (event: ReactPointerEvent<HTMLDivElement>) => {
     event.preventDefault();
-
     const startY = event.clientY;
     const startHeight = terminalHeight;
-
     setIsMaximized(false);
 
     const onMove = (moveEvent: PointerEvent) => {
-      const nextHeight =
-        startHeight + startY - moveEvent.clientY;
-
+      const nextHeight = startHeight + startY - moveEvent.clientY;
       setTerminalHeight(
-        Math.max(
-          144,
-          Math.min(
-            Math.round(window.innerHeight * 0.7),
-            nextHeight
-          )
-        )
+        Math.max(144, Math.min(Math.round(window.innerHeight * 0.7), nextHeight)),
       );
     };
 
     const onUp = () => {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
-
       document.body.style.cursor = "";
       document.body.style.userSelect = "";
     };
 
     document.body.style.cursor = "ns-resize";
     document.body.style.userSelect = "none";
-
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp, { once: true });
   };
 
-  const resizeByKeyboard = (
-    event: KeyboardEvent<HTMLDivElement>
-  ) => {
-    if (
-      event.key !== "ArrowUp" &&
-      event.key !== "ArrowDown"
-    ) {
-      return;
-    }
-
+  const resizeByKeyboard = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
     event.preventDefault();
     setIsMaximized(false);
-
     const step = event.key === "ArrowUp" ? 20 : -20;
-
     setTerminalHeight((height) =>
-      Math.max(
-        144,
-        Math.min(
-          Math.round(window.innerHeight * 0.7),
-          height + step
-        )
-      )
+      Math.max(144, Math.min(Math.round(window.innerHeight * 0.7), height + step)),
     );
   };
 
@@ -217,17 +160,7 @@ export function TerminalPanel() {
     }
 
     previousHeightRef.current = terminalHeight;
-
-    setTerminalHeight(
-      Math.max(
-        260,
-        Math.min(
-          Math.round(window.innerHeight * 0.58),
-          560
-        )
-      )
-    );
-
+    setTerminalHeight(Math.max(260, Math.min(Math.round(window.innerHeight * 0.58), 560)));
     setIsMaximized(true);
   };
 
@@ -251,10 +184,7 @@ export function TerminalPanel() {
     <section
       className="terminal-panel"
       aria-label="Portfolio question terminal"
-      style={{
-        height: `${terminalHeight}px`,
-        flexBasis: `${terminalHeight}px`,
-      }}
+      style={{ height: `${terminalHeight}px`, flexBasis: `${terminalHeight}px` }}
     >
       <div
         className="terminal-panel__resizer"
@@ -272,24 +202,15 @@ export function TerminalPanel() {
       <div className="terminal-panel__header">
         <div className="terminal-panel__tabs">
           <span className="terminal-panel__tab terminal-panel__tab--active">
-            <TerminalIcon aria-hidden className="size-3" />
-            TERMINAL
+            <TerminalIcon aria-hidden className="size-3" /> TERMINAL
           </span>
         </div>
-
         <div className="terminal-panel__controls">
-          <span className="terminal-panel__profile">
-            PORTFOLIO SESSION
-          </span>
-
+          <span className="terminal-panel__profile">PORTFOLIO SESSION</span>
           <button
             type="button"
             className="terminal-panel__control-button"
-            aria-label={
-              isMaximized
-                ? "Restore terminal height"
-                : "Expand terminal"
-            }
+            aria-label={isMaximized ? "Restore terminal height" : "Expand terminal"}
             title={isMaximized ? "Restore panel" : "Expand panel"}
             onClick={toggleMaximized}
           >
@@ -299,7 +220,6 @@ export function TerminalPanel() {
               <Maximize2 aria-hidden className="size-3" />
             )}
           </button>
-
           <button
             type="button"
             className="terminal-panel__control-button"
@@ -313,78 +233,59 @@ export function TerminalPanel() {
       </div>
 
       <div className="terminal-panel__body">
-        <div
-          className="terminal-output"
-          ref={outputRef}
-          onClick={() => inputRef.current?.focus()}
-        >
-          <div className="terminal-banner">
-            JSTN / PORTFOLIO GUIDE
-          </div>
-
-          {history.map((line, index) => (
-            <div
-              className={`terminal-line terminal-line--${line.tone ?? "normal"}`}
-              key={`${index}-${line.text}`}
-            >
-              {line.prompt ? (
-                <>
-                  <span className="terminal-prompt">
-                    {line.prompt}&gt;
-                  </span>{" "}
-                  <span>{line.text}</span>
-                </>
-              ) : (
-                <span>{line.text}</span>
-              )}
+        {/* This guide stays mounted and visible while questions and answers are added below. */}
+        <div className="terminal-guides" aria-label="Available guide questions">
+          {guideQuestionGroups.map((group) => (
+            <div className="terminal-guide-group" key={group.title}>
+              <div className="terminal-guide-group__title">{group.title}</div>
+              <ol className="terminal-guide-group__questions">
+                {group.questions.map((guideQuestion, index) => (
+                  <li key={guideQuestion}>
+                    <button
+                      className="terminal-guide-question"
+                      type="button"
+                      onClick={() => submitQuestion(guideQuestion)}
+                      title={`Ask: ${guideQuestion}`}
+                    >
+                      <span aria-hidden="true">{index + 1}.</span>
+                      {guideQuestion}
+                    </button>
+                  </li>
+                ))}
+              </ol>
             </div>
           ))}
+        </div>
 
-          {showGuides && (
-            <div
-              className="terminal-guides"
-              aria-label="Guide questions"
-            >
-              {guideQuestionGroups.map((group) => (
-                <div
-                  className="terminal-guide-group"
-                  key={group.title}
-                >
-                  <div className="terminal-guide-group__title">
-                    {group.title}
-                  </div>
-
-                  <div className="terminal-guide-group__questions">
-                    {group.questions.map((guideQuestion) => (
-                      <button
-                        className="terminal-guide-question"
-                        key={guideQuestion}
-                        type="button"
-                        onClick={() =>
-                          submitQuestion(guideQuestion)
-                        }
-                      >
-                        <span aria-hidden="true">›</span>{" "}
-                        {guideQuestion}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <form
-            className="terminal-input-line"
-            onSubmit={submit}
+        <div className="terminal-session">
+          <div
+            className="terminal-output"
+            ref={outputRef}
+            onClick={() => inputRef.current?.focus()}
+            aria-live="polite"
           >
-            <label
-              className="terminal-prompt"
-              htmlFor="terminal-question"
-            >
+            <div className="terminal-banner">JSTN / PORTFOLIO GUIDE</div>
+            {history.map((line, index) => (
+              <div
+                className={`terminal-line terminal-line--${line.tone ?? "normal"}`}
+                key={`${index}-${line.text}`}
+              >
+                {line.prompt ? (
+                  <>
+                    <span className="terminal-prompt">{line.prompt}&gt;</span>{" "}
+                    <span>{line.text}</span>
+                  </>
+                ) : (
+                  <span>{line.text}</span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <form className="terminal-input-line" onSubmit={submit}>
+            <label className="terminal-prompt" htmlFor="terminal-question">
               {PROMPT}&gt;
             </label>
-
             <input
               ref={inputRef}
               id="terminal-question"
@@ -398,18 +299,11 @@ export function TerminalPanel() {
               aria-label="Enter one of the portfolio guide questions"
               placeholder="Type a guide question or help..."
             />
-
-            <span
-              className="terminal-caret"
-              aria-hidden="true"
-            />
+            <span className="terminal-caret" aria-hidden="true" />
           </form>
         </div>
 
-        <div
-          className="terminal-scroll-indicator"
-          aria-hidden="true"
-        >
+        <div className="terminal-scroll-indicator" aria-hidden="true">
           <ChevronDown className="size-3" />
         </div>
       </div>

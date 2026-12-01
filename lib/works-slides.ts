@@ -46,7 +46,8 @@ export function slideFor(project: Project, extra?: WorkVar[]): WorkSlide {
   return {
     slug: project.slug,
     title: project.title,
-    href: workHref(project.slug),
+    // Artwork stays inside its collection gallery; only non-art projects open detail pages.
+    href: project.categoryId === "art" ? undefined : workHref(project.slug),
     image: images[0]
       ? { src: images[0].src, alt: images[0].alt, label: fileName(images[0].src) }
       : undefined,

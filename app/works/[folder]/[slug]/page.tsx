@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   getCategory,
   getProject,
@@ -10,26 +10,6 @@ import { CollectionGallery, type CollectionItem } from "@/components/collection-
 
 // Each file scopes its accent to the matching data-project-slug attribute.
 import "@/app/works/projects/euspace/euspace.css";
-import "@/app/works/projects/portraits/tzuyu.css";
-import "@/app/works/projects/portraits/haroltiswardo.css";
-import "@/app/works/projects/portraits/jisoo.css";
-import "@/app/works/projects/portraits/mina.css";
-import "@/app/works/projects/portraits/sans.css";
-import "@/app/works/projects/character/onioc1.css";
-import "@/app/works/projects/character/onioc2.css";
-import "@/app/works/projects/character/onioc3.css";
-import "@/app/works/projects/commissions/abram.css";
-import "@/app/works/projects/commissions/bennet.css";
-import "@/app/works/projects/commissions/bituin.css";
-import "@/app/works/projects/commissions/cunanan.css";
-import "@/app/works/projects/commissions/dave.css";
-import "@/app/works/projects/commissions/honeygaile.css";
-import "@/app/works/projects/commissions/janri.css";
-import "@/app/works/projects/commissions/kevs.css";
-import "@/app/works/projects/commissions/kurt.css";
-import "@/app/works/projects/commissions/oliber.css";
-import "@/app/works/projects/commissions/vidal.css";
-import "@/app/works/projects/commissions/kim.css";
 
 export const dynamicParams = false;
 
@@ -60,16 +40,30 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectRouteProps) {
   const { folder, slug } = await params;
-  const routeIndex = worksToc.findIndex(
+  const routeEntry = worksToc.find(
     (item) => item.folder === folder && item.slug === slug,
   );
-  const project = routeIndex >= 0 ? getProject(slug) : undefined;
+  const project = routeEntry ? getProject(slug) : undefined;
 
   if (!project) notFound();
 
+  // Legacy artwork URLs now lead to their shared collection instead of
+  // opening an individual artwork detail page.
+  if (project.categoryId === "art") {
+    redirect(`/works/${folder}`);
+  }
+
+  const detailEntries = worksToc.filter(
+    (item) => getProject(item.slug)?.categoryId !== "art",
+  );
+  const routeIndex = detailEntries.findIndex(
+    (item) => item.folder === folder && item.slug === slug,
+  );
   const category = getCategory(project.categoryId);
-  const previous = routeIndex > 0 ? worksToc[routeIndex - 1] : undefined;
-  const next = routeIndex < worksToc.length - 1 ? worksToc[routeIndex + 1] : undefined;
+  const previous = routeIndex > 0 ? detailEntries[routeIndex - 1] : undefined;
+  const next = routeIndex >= 0 && routeIndex < detailEntries.length - 1
+    ? detailEntries[routeIndex + 1]
+    : undefined;
 
   return (
     <article

@@ -115,7 +115,7 @@ export function CollectionGallery({
             className="collection-gallery__item"
             data-active={activeIndex === index}
             aria-pressed={activeIndex === index}
-            aria-label={`Show details for ${item.title}`}
+            aria-label={`Select image ${item.title}`}
             onClick={() => {
               setActiveIndex(index);
               itemRefs.current[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });

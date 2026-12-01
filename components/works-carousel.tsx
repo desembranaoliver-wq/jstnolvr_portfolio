@@ -98,7 +98,7 @@ export function WorksCarousel({
             className="work-card"
             data-active={position === index}
             aria-pressed={position === index}
-            aria-label={`Show details for ${work.title}`}
+            aria-label={`Select ${work.title}`}
             onClick={() => {
               setIndex(position);
               cardRefs.current[position]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });

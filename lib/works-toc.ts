@@ -48,8 +48,15 @@ export function folderTree() {
   }));
 }
 
-/** Canonical route for a work item; folder names are part of the URL. */
+/** Artwork slugs resolve to their shared collection; software work may have detail routes. */
 export function workHref(slug: string): string {
   const entry = worksToc.find((item) => item.slug === slug);
-  return entry ? `/works/${entry.folder}/${entry.slug}` : "/works";
+  if (!entry) return "/works";
+
+  // Artwork entries open their category collection, never an individual detail page.
+  if (["portraits", "character", "commissions"].includes(entry.folder)) {
+    return `/works/${entry.folder}`;
+  }
+
+  return `/works/${entry.folder}/${entry.slug}`;
 }
