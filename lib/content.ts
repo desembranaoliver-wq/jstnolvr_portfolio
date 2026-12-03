@@ -1,3 +1,4 @@
+
 /**
  * Content architecture.
  *
@@ -186,7 +187,7 @@ export const profile = {
   alias: "JSTN",
   fullName: "JUSTIN OLIVER DESEMBRANA",
   headline: "JSTN",
-  role: "Junior Front-End Developer | UI/UX & Web Designer",
+  role: "Front-End Developer & UI/UX Designer",
   email: "desembranaoliver@gmail.com",
   location: "Candelaria, Quezon, Philippines",
   github: "https://github.com/desembranaoliver-wq",
@@ -213,7 +214,7 @@ const euspaceProject: Project = {
   role: "Co-researcher & full-stack developer",
   team: "Justin Oliver E. Desembrana · Janrey A. Tanjutco",
   year: "2026",
-  status: "Deployed",
+  status: "Capstone — completed 2026",
   tools: [
     "Flutter",
     "Dart",
@@ -332,141 +333,12 @@ const euspaceProject: Project = {
   ],
 };
 
-
-const jstnolvrProject: Project = {
-  slug: "jstnolvr",
-  title: "JSTNOLVR",
-  categoryId: "web",
-  subcategory: "Websites",
-  summary:
-    "A responsive, multi-page digital art portfolio developed using HTML, CSS, and JavaScript. It features an interactive artwork gallery, commission information, custom page transitions, and scroll-triggered animations using GSAP and ScrollTrigger. The project combines frontend development with an editorial-inspired design to create a cohesive and engaging browsing experience.",
-  status: "Developing",
-  tools: [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "GSAP",
-    "ScrollTrigger",
-    "Node.js",
-    "Express",
-    "Vercel",
-  ],
-  media: [
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/1.png",
-      alt: "JSTNOLVR — portfolio preview 01",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/2.png",
-      alt: "JSTNOLVR — portfolio preview 02",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/3.png",
-      alt: "JSTNOLVR — portfolio preview 03",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/4.png",
-      alt: "JSTNOLVR — portfolio preview 04",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/5.png",
-      alt: "JSTNOLVR — portfolio preview 05",
-      aspect: "landscape",
-    },
-  ],
-  links: [{ label: "oldbussinesspage.vercel.app", href: "https://oldbussinesspage.vercel.app/about.html" }],
-  featured: true,
-  sections: [
-    {
-      id: "overview",
-      title: "Overview",
-      body: [
-        "A responsive, multi-page digital art portfolio built with HTML, CSS, and JavaScript. The experience brings artwork presentation, commission information, and frontend interaction together in an editorial-inspired website.",
-      ],
-    },
-    {
-      id: "features",
-      title: "Key features",
-      body: [
-        "Interactive artwork gallery for browsing and exploring visual work.",
-        "Commission information presented as part of the portfolio experience.",
-        "Custom page transitions and scroll-triggered motion using GSAP and ScrollTrigger.",
-        "Responsive layouts designed for a cohesive browsing experience across screen sizes.",
-      ],
-    },
-  ],
+type ArtworkSource = {
+  file: string;
+  slug: string;
+  title: string;
+  subcategory: string;
 };
-
-const letsPlayProject: Project = {
-  slug: "lets-play",
-  title: "Let's Play!",
-  categoryId: "game",
-  subcategory: "Game Prototypes",
-  summary:
-    "An ongoing turn-based game development project featuring original characters and stories inspired by my artist friends. It features strategic combat mechanics, character selection, player customization, and interactive gameplay systems. The project combines frontend development with UI/UX design to create an engaging, character-driven battle experience.",
-  status: "Developing",
-  tools: [
-    "HTML5",
-    "CSS3",
-    "Vanilla JavaScript",
-    "Web Audio API",
-    "Google Fonts",
-    "GitHub-hosted Assets",
-  ],
-  media: [
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/1.png",
-      alt: "Let's Play! — game preview 01",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/2.png",
-      alt: "Let's Play! — game preview 02",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/3.1.png",
-      alt: "Let's Play! — game preview 03",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/4.0.png",
-      alt: "Let's Play! — game preview 04",
-      aspect: "landscape",
-    },
-    {
-      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/4.1.png",
-      alt: "Let's Play! — game preview 05",
-      aspect: "landscape",
-    },
-  ],
-  links: [{ label: "artfriendgames.vercel.app", href: "https://artfriendgames.vercel.app/" }],
-  featured: true,
-  sections: [
-    {
-      id: "overview",
-      title: "Overview",
-      body: [
-        "An ongoing, turn-based game development project featuring original characters and stories inspired by my artist friends. The project combines frontend development and UI/UX design in a character-driven battle experience.",
-      ],
-    },
-    {
-      id: "gameplay",
-      title: "Gameplay systems",
-      body: [
-        "Strategic, turn-based combat mechanics.",
-        "Character selection and player customization.",
-        "Interactive gameplay systems supported by custom audio and game assets.",
-      ],
-    },
-  ],
-};
-
-type ArtworkSource = { file: string; slug: string; title: string; subcategory: string };
 
 const artworkSources: ArtworkSource[] = [
   { file: "tzuyu.png", slug: "tzuyu", title: "Tzuyu (TWICE)", subcategory: "Portraits" },
@@ -512,13 +384,8 @@ const artworkProjects: Project[] = artworkSources.map((item, index) => ({
   featured: index < 3,
 }));
 
-/** Software, web, game projects, plus every supplied artwork piece. */
-export const projects: Project[] = [
-  euspaceProject,
-  jstnolvrProject,
-  letsPlayProject,
-  ...artworkProjects,
-];
+/** EUSPACE plus every supplied artwork piece. */
+export const projects: Project[] = [euspaceProject, ...artworkProjects];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
@@ -564,81 +431,104 @@ export type SkillGroupData = {
   categories: { title: string; items: string[] }[];
 };
 
-/** §9 — skill groupings. Items stay empty until confirmed by the owner. */
+/** Skill groupings based on confirmed academic, independent and practical experience. */
 export const skillGroups: SkillGroupData[] = [
   {
     id: "development",
     letter: "A",
     title: "Development",
     categories: [
-      { title: "Programming Languages", items: ["Dart", "JavaScript", "SQL", "HTML", "CSS"] },
-      { title: "Front-End Technologies", items: ["Flutter", "React", "React Native", "Tailwind CSS (independent study)", "Bootstrap (academic coursework)"] },
-      { title: "Back-End Technologies", items: ["Node.js", "Express.js", "Socket.IO"] },
-      { title: "Frameworks and Libraries", items: ["Flutter", "React", "React Native", "Tailwind CSS", "Bootstrap", "Express.js"] },
-      { title: "Databases", items: ["MySQL"] },
-      { title: "APIs and Integrations", items: ["REST APIs", "API integration"] },
-      { title: "Version Control", items: ["Git"] },
-      { title: "Development Tools", items: ["Vercel", "Render", "Aiven", "Cloudinary"] },
-      { title: "Other Technical Skills", items: ["Vanilla code", "Game development tools"] },
+      {
+        title: "Programming Languages & Markup",
+        items: [
+          "JavaScript",
+          "Dart",
+          "HTML (basic fundamentals)",
+          "CSS (basic fundamentals)",
+          "SQL",
+        ],
+      },
+      {
+        title: "Front-End Development",
+        items: [
+          "React",
+          "React Native",
+          "Flutter",
+          "Tailwind CSS (independent study)",
+          "Bootstrap (academic coursework)",
+        ],
+      },
+      {
+        title: "Back-End Development",
+        items: ["Node.js", "Express.js", "Socket.IO"],
+      },
+      {
+        title: "Databases & API Integration",
+        items: ["MySQL", "REST APIs", "API Integration"],
+      },
+      {
+        title: "Development Tools & Platforms",
+        items: [
+          "Visual Studio Code",
+          "Git",
+          "Vercel",
+          "Render",
+          "Aiven",
+          "Cloudinary",
+        ],
+      },
     ],
   },
   {
-    id: "uiux",
+    id: "design",
     letter: "B",
-    title: "UI/UX and Design",
+    title: "UI/UX & Design",
     categories: [
-      { title: "User Interface Design", items: ["Figma", "Canva"] },
-      { title: "User Experience Design", items: [] },
-      { title: "Wireframing and Prototyping", items: ["Figma", "Canva"] },
-      { title: "Responsive Design", items: [] },
-      { title: "Web Design", items: [] },
-      { title: "Design Systems", items: [] },
-      { title: "Typography and Layout", items: [] },
-      { title: "Branding and Visual Design", items: [] },
+      {
+        title: "Interface & Web Design",
+        items: [
+          "UI Design",
+          "Web Design",
+          "Wireframing",
+          "Prototyping",
+          "Responsive Design",
+        ],
+      },
+      {
+        title: "Visual Design",
+        items: ["Branding", "Visual Hierarchy", "Layout"],
+      },
+      {
+        title: "Design Tools",
+        items: ["Figma", "Canva"],
+      },
     ],
   },
   {
     id: "art",
     letter: "C",
-    title: "Art and Illustration",
+    title: "Art & Illustration",
     categories: [
-      { title: "Digital Illustration", items: ["ibis Paint"] },
-      { title: "Character Design", items: ["ibis Paint"] },
-      { title: "Portraiture", items: ["ibis Paint"] },
-      { title: "Composition", items: [] },
-      { title: "Color and Rendering", items: [] },
-      { title: "Other Art Skills", items: [] },
-    ],
-  },
-  {
-    id: "tools",
-    letter: "D",
-    title: "Software and Tools",
-    categories: [
-      { title: "Design Software", items: ["Figma", "Canva"] },
-      { title: "Development Environments", items: [] },
-      { title: "Creative Software", items: ["ibis Paint"] },
-      { title: "Productivity and Collaboration Tools", items: [] },
-    ],
-  },
-  {
-    id: "professional",
-    letter: "E",
-    title: "Professional Skills",
-    categories: [
-      { title: "Communication", items: [] },
-      { title: "Collaboration", items: [] },
-      { title: "Problem Solving", items: [] },
-      { title: "Research", items: [] },
-      { title: "Project Management", items: [] },
-      { title: "Leadership", items: [] },
-      { title: "Time Management", items: [] },
+      {
+        title: "Digital Art",
+        items: [
+          "Digital Illustration",
+          "Character Design",
+          "Portraiture",
+          "Digital Painting",
+        ],
+      },
+      {
+        title: "Art Tools",
+        items: ["ibis Paint"],
+      },
     ],
   },
 ];
 
-/** Owner-stated proficiency level, shown alongside the skill list. */
-export const skillProficiency = "Beginner – amateur (self-assessed)";
+/** Skills reflect different learning and practical experience contexts. */
+export const skillProficiency =
+  "Skills reflect a combination of academic coursework, independent study, and practical project experience.";
 
 export type ExperienceEntry = {
   role: string;
@@ -655,7 +545,8 @@ export type ExperienceEntry = {
 export const experienceEntries: ExperienceEntry[] = [
   {
     role: "NSTP Project Leader & Instructor",
-    organization: "Empowering the Next Generation: Navigating Computer Literacy with Fundamental and Microsoft Applications",
+    organization:
+      "Empowering the Next Generation: Navigating Computer Literacy with Fundamental and Microsoft Applications",
     period: "A.Y. 2023–2024",
     type: "NSTP / Community education project",
     responsibilities: [
@@ -667,13 +558,14 @@ export const experienceEntries: ExperienceEntry[] = [
   },
   {
     role: "Publication Writer",
-    organization: "School Sportsfest Newsletter",
-    period: "A.Y. 2024–2025 to 2025–2026",
-    type: "Publication / School activity",
+    organization: "The Envergan",
+    period: "A.Y. 2024–2025",
+    type: "Student publication / Sportsfest coverage",
     responsibilities: [
-      "Contributed written content to the school's newsletter for a Sportsfest event.",
+      "Wrote coverage for the school's Sportsfest as a contributor to The Envergan.",
+      "Covered the Mobile Legends Tournament as part of the Sportsfest coverage.",
     ],
-    skills: ["Writing", "Publication"],
+    skills: ["Writing", "Publication", "Sports coverage"],
   },
   {
     role: "Department Representative — 4th Year",
@@ -698,8 +590,18 @@ export const experienceEntries: ExperienceEntry[] = [
       "Feature implementation, testing and debugging.",
       "Technical documentation.",
     ],
-    outcomes: ["Approximately 50% of the overall project, shared with one project partner across all major phases."],
-    skills: ["Flutter", "Dart", "Node.js", "Express.js", "MySQL", "Socket.IO", "Git"],
+    outcomes: [
+      "Approximately 50% of the overall project, shared with one project partner across all major phases.",
+    ],
+    skills: [
+      "Flutter",
+      "Dart",
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "Socket.IO",
+      "Git",
+    ],
   },
   {
     role: "Commission Illustrator",
@@ -709,7 +611,12 @@ export const experienceEntries: ExperienceEntry[] = [
     responsibilities: [
       "Portrait and character illustration commissions delivered to individual clients.",
     ],
-    skills: ["Digital illustration", "ibis Paint", "Character design", "Portraiture"],
+    skills: [
+      "Digital illustration",
+      "ibis Paint",
+      "Character design",
+      "Portraiture",
+    ],
     link: profile.instagram,
   },
 ];
@@ -742,7 +649,9 @@ export const educationEntries: EducationEntry[] = [
     program: "Bachelor of Science in Computer Science",
     period: "2023 – 2027",
     graduation: "Expected 2027",
-    projects: ["EUSPACE — Forum Web-based Academic Hub with Content and Search Optimization"],
+    projects: [
+      "EUSPACE — Forum Web-based Academic Hub with Content and Search Optimization",
+    ],
   },
 ];
 
@@ -755,8 +664,48 @@ export type AchievementEntry = {
   link?: string;
 };
 
-/** No awards, certifications or training have been supplied yet. */
-export const achievementEntries: AchievementEntry[] = [];
+/** Owner-confirmed awards, recognitions and competition participation. */
+export const achievementEntries: AchievementEntry[] = [
+  {
+    title: "Outstanding Project Leader",
+    issuer: "MSEUF-CI / NSTP Adviser",
+    date: "2024",
+    context:
+      "Recognized for leadership in the NSTP project, Empowering the Next Generation: Navigating Computer Literacy with Fundamental and Microsoft Applications.",
+    discipline: "Leadership / Community Education",
+  },
+  {
+    title: "1st Runner-Up — Digital Poster Making",
+    issuer: "20th IT Day: A Legacy Coded in Time — MSEUF-CI",
+    date: "2026",
+    discipline: "Digital Art / Graphic Design",
+  },
+  {
+    title: "National Book Week Poster Making Contest — Participant",
+    issuer: "MSEUF-CI",
+    date: "2023",
+    discipline: "Graphic Design",
+  },
+  {
+    title: "IT Day Logo Competition — Participant",
+    issuer: "MSEUF-CI",
+    date: "2025",
+    discipline: "Logo Design",
+  },
+  {
+    title: "IT Day Logo Competition — Participant",
+    issuer: "MSEUF-CI",
+    date: "2026",
+    discipline: "Logo Design",
+  },
+  {
+    title: "Rufous Jaguar Logo Design — CCST Sportsfest",
+    issuer: "College of Computer Studies and Technology (CCST)",
+    date: "2025",
+    context: "Logo design competition entry for the CCST Sportsfest.",
+    discipline: "Logo Design / Branding",
+  },
+];
 
 export const achievementCategories = [
   "Awards and Recognition",
