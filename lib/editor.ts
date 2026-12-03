@@ -1,3 +1,4 @@
+
 import { worksToc } from "./works-toc";
 
 export type FileKind = "js" | "html" | "css" | "pdf";
@@ -41,25 +42,13 @@ export const moreFiles: EditorFile[] = [
 
 const systemFiles: EditorFile[] = [
   file(
-    "works/Development/euspace.css",
+    "works/system projects development/euspace.css",
     "euspace.css",
     "/works/projects/euspace",
     "css",
   ),
   file(
-    "works/Development/jstnolvr.css",
-    "jstnolvr.css",
-    "/works/projects/jstnolvr",
-    "css",
-  ),
-  file(
-    "works/Development/lets-play.css",
-    "lets-play.css",
-    "/works/projects/lets-play",
-    "css",
-  ),
-  file(
-    "works/Development/futureprojects.css",
+    "works/system projects development/futureprojects.css",
     "futureprojects.css",
     "/works/projects/futureprojects",
     "css",
@@ -67,14 +56,47 @@ const systemFiles: EditorFile[] = [
 ];
 
 const artFiles: EditorFile[] = [
-  file("works/Artandillustrations/portraits.css", "portraits.css", "/works/portraits", "css"),
-  file("works/Artandillustrations/character.css", "character.css", "/works/character", "css"),
-  file("works/Artandillustrations/commissions.css", "commissions.css", "/works/commissions", "css"),
+  file(
+    "works/Artandillustrations/portraits.css",
+    "portraits.css",
+    "/works/portraits",
+    "css",
+  ),
+  file(
+    "works/Artandillustrations/character.css",
+    "character.css",
+    "/works/character",
+    "css",
+  ),
+  file(
+    "works/Artandillustrations/commissions.css",
+    "commissions.css",
+    "/works/commissions",
+    "css",
+  ),
+];
+
+const designFiles: EditorFile[] = [
+  file(
+    "works/ui/ux designs/future design.css",
+    "future design.css",
+    "/works/designs/future",
+    "css",
+  ),
+];
+
+/**
+ * Development contains the former System Projects and UI/UX design files.
+ * Their original file paths and routes are preserved.
+ */
+const developmentFiles: EditorFile[] = [
+  ...systemFiles,
+  ...designFiles,
 ];
 
 export const worksFiles: EditorFile[] = [
   file("works/works.css", "works.css", "/works", "css"),
-  ...systemFiles,
+  ...developmentFiles,
   ...artFiles,
 ];
 
@@ -99,9 +121,9 @@ export const explorerTree: ExplorerNode[] = [
       worksFiles[0],
       {
         type: "folder",
-        label: "Development_ui/ux",
+        label: "Development",
         path: "works/Development",
-        children: systemFiles,
+        children: developmentFiles,
       },
       {
         type: "folder",
@@ -114,6 +136,7 @@ export const explorerTree: ExplorerNode[] = [
 ];
 
 export const allFiles = [...srcFiles, ...moreFiles, ...worksFiles];
+
 export const homeFile = srcFiles[0];
 export const worksFile = worksFiles[0];
 
@@ -138,6 +161,7 @@ export function fileForPath(pathname: string): EditorFile | undefined {
   const legacyWork = worksToc.find(
     (item) => `/works/${item.folder}/${item.slug}` === pathname,
   );
+
   if (legacyWork?.folder === "portraits") return artFiles[0];
   if (legacyWork?.folder === "character") return artFiles[1];
   if (legacyWork?.folder === "commissions") return artFiles[2];
