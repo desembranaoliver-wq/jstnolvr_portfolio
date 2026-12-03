@@ -1,4 +1,5 @@
-import { worksToc, workHref } from "./works-toc";
+
+import { worksToc } from "./works-toc";
 
 export type FileKind = "js" | "html" | "css" | "pdf";
 
@@ -24,13 +25,24 @@ const file = (
   label: string,
   href: string,
   kind: FileKind,
-): EditorFile => ({ type: "file", label, path, href, kind });
+): EditorFile => ({
+  type: "file",
+  label,
+  path,
+  href,
+  kind,
+});
 
 const folder = (
   label: string,
   path: string,
   children: ExplorerNode[],
-): EditorFolder => ({ type: "folder", label, path, children });
+): EditorFolder => ({
+  type: "folder",
+  label,
+  path,
+  children,
+});
 
 export const srcFiles: EditorFile[] = [
   file("src/home.js", "home.js", "/home", "js"),
@@ -93,4 +105,65 @@ const artFiles: EditorFile[] = [
   ),
 ];
 
-// UI/UX remains inside Development instead of appearing as a separate Explorer folder.
+const designFiles: EditorFile[] = [
+  file(
+    "works/ui/ux designs/future design.css",
+    "future design.css",
+    "/works/designs/future",
+    "css",
+  ),
+];
+
+const tocFiles: EditorFile[] = worksToc.map((entry) =>
+  file(
+    entry.cssPath,
+    `${entry.slug}.css`,
+    `/works/${entry.folder}/${entry.slug}`,
+    "css",
+  ),
+);
+
+export const developmentFiles: EditorFile[] = [
+  ...systemFiles,
+  ...designFiles,
+];
+
+export const worksFiles: EditorFile[] = [
+  ...developmentFiles,
+  ...artFiles,
+];
+
+export const allFiles: EditorFile[] = [
+  ...srcFiles,
+  ...moreFiles,
+  ...worksFiles,
+  ...tocFiles,
+];
+
+export const explorerTree: ExplorerNode[] = [
+  folder("src", "src", srcFiles),
+  folder("more", "more", moreFiles),
+  folder("works", "works", [
+    folder("Development", "works/Development", developmentFiles),
+    folder("Artandillustrations", "works/Artandillustrations", artFiles),
+  ]),
+];
+
+export function fileForPath(
+  pathname: string,
+): EditorFile | undefined {
+  return allFiles.find(
+    (entry) =>
+      entry.href === pathname ||
+      entry.path === pathname,
+  );
+}
+
+export const directoryPaths = [
+  "",
+  "src",
+  "more",
+  "works",
+  "works/Development",
+  "works/Artandillustrations",
+] as const;
