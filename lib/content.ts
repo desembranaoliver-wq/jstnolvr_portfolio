@@ -378,7 +378,7 @@ const jstnolvrProject: Project = {
       aspect: "landscape",
     },
   ],
-  links: [{ label: "Live Preview", href: "https://oldbussinesspage.vercel.app/about.html" }],
+  links: [{ label: "https://oldbussinesspage.vercel.app/about.html", href: "https://oldbussinesspage.vercel.app/about.html" }],
   featured: true,
   sections: [
     {
@@ -444,7 +444,7 @@ const letsPlayProject: Project = {
       aspect: "landscape",
     },
   ],
-  links: [{ label: "Play Demo", href: "https://artfriendgames.vercel.app/" }],
+  links: [{ label: "https://artfriendgames.vercel.app/", href: "https://artfriendgames.vercel.app/" }],
   featured: true,
   sections: [
     {
