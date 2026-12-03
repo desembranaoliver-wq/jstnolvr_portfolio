@@ -270,7 +270,7 @@ export default function ResumePage() {
         </SourceLine>
         <SourceLine indent={3}>
           <Tag name="p" />
-          Live Project:{" "}
+          Live Project: {" "}
           <External href="https://euspace.vercel.app">euspace.vercel.app</External>
           <Tag name="p" closing />
         </SourceLine>
@@ -311,7 +311,7 @@ export default function ResumePage() {
         </SourceLine>
         <SourceLine indent={3}>
           <Tag name="h3" />
-          Publication Writer — The Envergan | A.Y. 2024–2025
+          Publication Writer – The Envergan | A.Y. 2024–2025
           <Tag name="h3" closing />
         </SourceLine>
         <SourceLine indent={3}>
@@ -319,7 +319,7 @@ export default function ResumePage() {
         </SourceLine>
         <ListItems
           items={[
-            "Wrote coverage for the school's Sportsfest as a contributor to The Envergan.",
+            "Contributed written coverage of the school's Sportsfest for The Envergan.",
             "Covered the Mobile Legends Tournament as part of the Sportsfest coverage.",
           ]}
         />
