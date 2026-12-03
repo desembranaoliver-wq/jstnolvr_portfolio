@@ -1,52 +1,145 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, Braces, FolderOpen } from "lucide-react";
-import { siteConfig } from "@/lib/site";
+import { Source, SourceBlank, SourceStatement } from "@/components/source";
+import { WorksCarousel } from "@/components/works-carousel";
+import {
+  projects,
+  workCategories,
+} from "@/lib/content";
+import { slideFor } from "@/lib/works-slides";
 
 export const metadata: Metadata = {
   title: "JSTN",
-  description: "Welcome to JSTN's portfolio workspace.",
+  description:
+    "Unified archive of development, graphic design, digital art and game development work.",
 };
 
-export default function WelcomePage() {
+const developmentSubcategories = workCategories
+  .filter((category) =>
+    ["software", "web", "uiux", "graphic"].includes(category.id),
+  )
+  .flatMap((category) => category.subcategories)
+  .join(", ");
+
+const developmentProjects = projects.filter(
+  (project) =>
+    ["software", "web", "uiux", "graphic"].includes(project.categoryId),
+);
+
+export default function WorksPage() {
   return (
-    <section className="welcome-screen" aria-labelledby="welcome-title">
-      <div className="welcome-screen__topline">
-        <span>PERSONAL WORKSPACE</span>
-        <span className="welcome-screen__index">00 — START</span>
-      </div>
-      <div className="welcome-screen__artwork" aria-hidden="true">
-        <Image
-          className="welcome-screen__artwork-portrait"
-          src="https://raw.githubusercontent.com/desembranaoliver-wq/euspace_images/refs/heads/main/0692c7bb-060e-4320-af65-a3372e6de1bf.png"
-          alt=""
-          width={768}
-          height={1024}
-          priority
-          sizes="(max-width: 700px) 55vw, 38vw"
+    <>
+      <h1 className="sr-only">Works archive</h1>
+
+      {/* development */}
+      <section aria-label="Development projects">
+        <h2 className="eyebrow">development</h2>
+        <div className="hairline" />
+        <p className="eyebrow" style={{ marginTop: "0.5rem" }}>
+          {developmentSubcategories}
+        </p>
+        <WorksCarousel
+          works={developmentProjects.map((project) => slideFor(project))}
+          label="Development projects"
         />
-      </div>
-      <div className="welcome-screen__hero">
-        <p className="welcome-screen__eyebrow">WELCOME TO</p>
-        <h1 id="welcome-title">JSTN</h1>
-        <p className="welcome-screen__headline">{siteConfig.headline}</p>
-        <p className="welcome-screen__description">A collection of software, design explorations, and visual work — organized in one workspace.</p>
-      </div>
-      <div className="welcome-screen__bottom">
-        <div className="welcome-screen__hint">
-          <FolderOpen aria-hidden className="size-4" />
-          <span>SELECT A FILE FROM THE EXPLORER TO BEGIN</span>
-        </div>
-        <Link href="/home" className="welcome-screen__link">
-          OPEN HOME FILE <ArrowUpRight aria-hidden className="size-4" />
-        </Link>
-      </div>
-      <div className="welcome-screen__ornament" aria-hidden="true">
-        <span className="welcome-screen__ornament-line" />
-        <Braces className="size-7" strokeWidth={1} />
-        <span className="welcome-screen__ornament-label">DEV / DESIGN / ART</span>
-      </div>
-    </section>
+      </section>
+
+      {/* art: portraits */}
+      <section aria-label="Digital art — portraits">
+        <h2 className="eyebrow">art / portraits</h2>
+        <div className="hairline" />
+        <WorksCarousel
+          works={projects
+            .filter(
+              (p) =>
+                p.categoryId === "art" &&
+                p.subcategory === "Portraits",
+            )
+            .map((p) => slideFor(p))}
+          label="Portraits"
+        />
+      </section>
+
+      {/* art: character */}
+      <section aria-label="Digital art — character design">
+        <h2 className="eyebrow">art / character</h2>
+        <div className="hairline" />
+        <WorksCarousel
+          works={projects
+            .filter(
+              (p) =>
+                p.categoryId === "art" &&
+                p.subcategory === "Character Design",
+            )
+            .map((p) => slideFor(p))}
+          label="Character"
+        />
+      </section>
+
+      {/* art: commissions */}
+      <section aria-label="Digital art — commissions">
+        <h2 className="eyebrow">art / commissions</h2>
+        <div className="hairline" />
+        <WorksCarousel
+          works={projects
+            .filter(
+              (p) =>
+                p.categoryId === "art" &&
+                p.subcategory === "Commissions",
+            )
+            .map((p) => slideFor(p))}
+          label="Commissions"
+        />
+      </section>
+
+      <Source label="works/works.css source">
+        <SourceBlank />
+        <SourceStatement>
+          <span className="tok-com">
+            {`/* works/works.css — ${projects.length} works */`}
+          </span>
+        </SourceStatement>
+        <SourceBlank />
+
+        <SourceStatement>
+          <span className="tok-com">
+            {"   development: " + developmentProjects.length + " works"}
+          </span>
+        </SourceStatement>
+        <SourceStatement>
+          <span className="tok-com">
+            {"   art/portraits: " +
+              projects.filter((p) => p.categoryId === "art" && p.subcategory === "Portraits").length +
+              " works"}
+          </span>
+        </SourceStatement>
+        <SourceStatement>
+          <span className="tok-com">
+            {"   art/character: " +
+              projects.filter((p) => p.categoryId === "art" && p.subcategory === "Character Design").length +
+              " works"}
+          </span>
+        </SourceStatement>
+        <SourceStatement>
+          <span className="tok-com">
+            {"   art/commissions: " +
+              projects.filter((p) => p.categoryId === "art" && p.subcategory === "Commissions").length +
+              " works"}
+          </span>
+        </SourceStatement>
+        <SourceStatement>
+          <span className="tok-com">
+            {"   game: " +
+              projects.filter((p) => p.categoryId === "game").length +
+              " works"}
+          </span>
+        </SourceStatement>
+        <SourceBlank />
+        <SourceStatement>
+          <span className="tok-com">
+            {"   project entries: " + projects.length + " entries"}
+          </span>
+        </SourceStatement>
+      </Source>
+    </>
   );
 }
