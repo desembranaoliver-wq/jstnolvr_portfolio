@@ -1,3 +1,4 @@
+
 import {
   educationEntries,
   experienceEntries,
@@ -20,7 +21,7 @@ const skillLines = skillGroups.flatMap((group) =>
 
 const experienceLines = [
   "NSTP Project Leader & Instructor — A.Y. 2023–2024: led and coordinated a team delivering a five-week community education program, with one instructional session per week; taught fundamental computer literacy and Microsoft applications; helped prepare lesson materials.",
-  "Publication Writer — School Sportsfest Newsletter, A.Y. 2024–2025 to 2025–2026: contributed written content to the school's newsletter for a Sportsfest event.",
+  "Publication Writer — The Envergan, A.Y. 2024–2025: contributed written coverage of the school's Sportsfest and Mobile Legends Tournament.",
   "Department Representative — 4th Year, Computer Science Department, A.Y. 2026–2027.",
   "Freelance Digital Artist: created commissioned digital portraits for multiple clients.",
   ...experienceEntries
@@ -105,7 +106,7 @@ const questionAnswers: Record<string, string[]> = {
   ],
   [normalise("What other experience does JSTN have?")]: [
     "NSTP Project Leader & Instructor — A.Y. 2023–2024: led a team delivering a five-week community computer-literacy program and taught fundamental computer skills and Microsoft applications.",
-    "Publication Writer — School Sportsfest Newsletter, A.Y. 2024–2025 to 2025–2026: contributed written content for the school's Sportsfest newsletter.",
+    "Publication Writer — The Envergan, A.Y. 2024–2025: contributed written coverage of the school's Sportsfest and Mobile Legends Tournament.",
     "Department Representative — 4th Year, Computer Science Department, A.Y. 2026–2027.",
     "Freelance Digital Artist: created commissioned digital portraits for multiple clients.",
   ],
