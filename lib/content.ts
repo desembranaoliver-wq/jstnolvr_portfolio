@@ -333,6 +333,139 @@ const euspaceProject: Project = {
   ],
 };
 
+const jstnolvrProject: Project = {
+  slug: "jstnolvr",
+  title: "JSTNOLVR",
+  categoryId: "web",
+  subcategory: "Websites",
+  summary:
+    "A responsive, multi-page digital art portfolio developed using HTML, CSS, and JavaScript. It features an interactive artwork gallery, commission information, custom page transitions, and scroll-triggered animations using GSAP and ScrollTrigger. The project combines frontend development with an editorial-inspired design to create a cohesive and engaging browsing experience.",
+  status: "Developing",
+  tools: [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "GSAP",
+    "ScrollTrigger",
+    "Node.js",
+    "Express",
+    "Vercel",
+  ],
+  media: [
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/1.png",
+      alt: "JSTNOLVR — portfolio preview 01",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/2.png",
+      alt: "JSTNOLVR — portfolio preview 02",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/3.png",
+      alt: "JSTNOLVR — portfolio preview 03",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/4.png",
+      alt: "JSTNOLVR — portfolio preview 04",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/oldbussinesspage/refs/heads/main/5.png",
+      alt: "JSTNOLVR — portfolio preview 05",
+      aspect: "landscape",
+    },
+  ],
+  links: [{ label: "Live Preview", href: "https://oldbussinesspage.vercel.app/about.html" }],
+  featured: true,
+  sections: [
+    {
+      id: "overview",
+      title: "Overview",
+      body: [
+        "A responsive, multi-page digital art portfolio built with HTML, CSS, and JavaScript. The experience brings artwork presentation, commission information, and frontend interaction together in an editorial-inspired website.",
+      ],
+    },
+    {
+      id: "features",
+      title: "Key features",
+      body: [
+        "Interactive artwork gallery for browsing and exploring visual work.",
+        "Commission information presented as part of the portfolio experience.",
+        "Custom page transitions and scroll-triggered motion using GSAP and ScrollTrigger.",
+        "Responsive layouts designed for a cohesive browsing experience across screen sizes.",
+      ],
+    },
+  ],
+};
+
+const letsPlayProject: Project = {
+  slug: "lets-play",
+  title: "Let's Play!",
+  categoryId: "game",
+  subcategory: "Game Prototypes",
+  summary:
+    "An ongoing turn-based game development project featuring original characters and stories inspired by my artist friends. It features strategic combat mechanics, character selection, player customization, and interactive gameplay systems. The project combines frontend development with UI/UX design to create an engaging, character-driven battle experience.",
+  status: "Developing",
+  tools: [
+    "HTML5",
+    "CSS3",
+    "Vanilla JavaScript",
+    "Web Audio API",
+    "Google Fonts",
+    "GitHub-hosted Assets",
+  ],
+  media: [
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/1.png",
+      alt: "Let's Play! — game preview 01",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/2.png",
+      alt: "Let's Play! — game preview 02",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/3.1.png",
+      alt: "Let's Play! — game preview 03",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/4.0.png",
+      alt: "Let's Play! — game preview 04",
+      aspect: "landscape",
+    },
+    {
+      src: "https://raw.githubusercontent.com/desembranaoliver-wq/artfriendgames/refs/heads/main/4.1.png",
+      alt: "Let's Play! — game preview 05",
+      aspect: "landscape",
+    },
+  ],
+  links: [{ label: "Play Demo", href: "https://artfriendgames.vercel.app/" }],
+  featured: true,
+  sections: [
+    {
+      id: "overview",
+      title: "Overview",
+      body: [
+        "An ongoing, turn-based game development project featuring original characters and stories inspired by my artist friends. The project combines frontend development and UI/UX design in a character-driven battle experience.",
+      ],
+    },
+    {
+      id: "gameplay",
+      title: "Gameplay systems",
+      body: [
+        "Strategic, turn-based combat mechanics.",
+        "Character selection and player customization.",
+        "Interactive gameplay systems supported by custom audio and game assets.",
+      ],
+    },
+  ],
+};
+
 type ArtworkSource = {
   file: string;
   slug: string;
@@ -385,7 +518,12 @@ const artworkProjects: Project[] = artworkSources.map((item, index) => ({
 }));
 
 /** EUSPACE plus every supplied artwork piece. */
-export const projects: Project[] = [euspaceProject, ...artworkProjects];
+export const projects: Project[] = [
+  euspaceProject,
+  jstnolvrProject,
+  letsPlayProject,
+  ...artworkProjects,
+];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
