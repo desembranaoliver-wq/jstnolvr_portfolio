@@ -99,7 +99,7 @@ export const explorerTree: ExplorerNode[] = [
       worksFiles[0],
       {
         type: "folder",
-        label: "Development",
+        label: "Development_ui/ux",
         path: "works/Development",
         children: systemFiles,
       },
