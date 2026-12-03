@@ -6,7 +6,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
@@ -26,7 +25,6 @@ import { explorerTree, fileForPath, type EditorFile, type ExplorerNode } from "@
 import { SiteHeader } from "@/components/site-header";
 import { StatusBar } from "@/components/status-bar";
 import { TerminalPanel } from "@/components/terminal-panel";
-import { PageTransition } from "@/components/page-transition";
 
 const MAX_OPEN_TABS = 5;
 
@@ -79,8 +77,6 @@ function ExplorerBranch({
           if (openFile(node)) router.push(node.href);
         }}
         title={node.path}
-        onMouseEnter={() => router.prefetch(node.href)}
-        onFocus={() => router.prefetch(node.href)}
       >
         <FileGlyph kind={node.kind} />
         <span className="tree-file-label">{node.label}</span>
@@ -212,7 +208,7 @@ function EditorTabs() {
 
   return (
     <div className="editor-tabbar" role="tablist" aria-label="Open files">
-      {tabs.length === 0 && pathname === "/" ? (
+      {tabs.length === 0 ? (
         <div className="editor-tab editor-tab--welcome" role="tab" aria-selected="true">
           <span className="editor-tab__dot" />
           welcome
@@ -228,13 +224,7 @@ function EditorTabs() {
               role="tab"
               aria-selected={active}
             >
-              <button
-                type="button"
-                className="editor-tab__select"
-                onClick={() => router.push(tab.href)}
-                onMouseEnter={() => router.prefetch(tab.href)}
-                onFocus={() => router.prefetch(tab.href)}
-              >
+              <button type="button" className="editor-tab__select" onClick={() => router.push(tab.href)}>
                 <FileGlyph kind={tab.kind} />
                 <span>{tab.label}</span>
               </button>
@@ -258,7 +248,6 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [tabs, setTabs] = useState<EditorFile[]>([]);
-  const tabsRef = useRef<EditorFile[]>([]);
   const [explorerWidth, setExplorerWidth] = useState(258);
   const [tabLimitNotice, setTabLimitNotice] = useState(false);
 
@@ -266,52 +255,51 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     const current = fileForPath(pathname);
     if (!current) return;
 
-    const existing = tabsRef.current;
-    if (existing.some((tab) => tab.href === current.href)) return;
+    if (tabs.some((tab) => tab.href === current.href)) return;
 
-    if (existing.length >= MAX_OPEN_TABS) {
+    if (tabs.length >= MAX_OPEN_TABS) {
       setTabLimitNotice(true);
       // Keep the current editor on one of the already-open files rather than
       // rendering a sixth file without a corresponding tab.
-      const fallback = existing[existing.length - 1];
+      const fallback = tabs[tabs.length - 1];
       if (fallback && fallback.href !== pathname) router.replace(fallback.href);
       return;
     }
 
-    const next = [...existing, current];
-    tabsRef.current = next;
-    setTabs(next);
-    setTabLimitNotice(false);
-  }, [pathname, router]);
+    setTabs((previous) =>
+      previous.some((tab) => tab.href === current.href)
+        ? previous
+        : [...previous, current],
+    );
+  }, [pathname, router, tabs]);
 
   const openFile = useCallback((file: EditorFile) => {
-    const existing = tabsRef.current;
-    if (existing.some((tab) => tab.href === file.href)) return true;
+    if (tabs.some((tab) => tab.href === file.href)) return true;
 
-    if (existing.length >= MAX_OPEN_TABS) {
+    if (tabs.length >= MAX_OPEN_TABS) {
       setTabLimitNotice(true);
       return false;
     }
 
-    const next = [...existing, file];
-    tabsRef.current = next;
-    setTabs(next);
+    setTabs((previous) =>
+      previous.some((tab) => tab.href === file.href) || previous.length >= MAX_OPEN_TABS
+        ? previous
+        : [...previous, file],
+    );
     setTabLimitNotice(false);
     return true;
-  }, []);
+  }, [tabs]);
 
   const closeFile = useCallback((file: EditorFile) => {
-    const existing = tabsRef.current;
-    const index = existing.findIndex((tab) => tab.href === file.href);
-    const next = existing.filter((tab) => tab.href !== file.href);
-    tabsRef.current = next;
+    const index = tabs.findIndex((tab) => tab.href === file.href);
+    const next = tabs.filter((tab) => tab.href !== file.href);
     setTabs(next);
     setTabLimitNotice(false);
     if (fileForPath(pathname)?.path === file.path) {
       const replacement = next[Math.min(index, next.length - 1)];
       router.push(replacement?.href ?? "/");
     }
-  }, [pathname, router]);
+  }, [pathname, router, tabs]);
 
   const contextValue = useMemo(
     () => ({ tabs, openFile, closeFile }),
@@ -340,7 +328,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               </div>
             ) : null}
             <main id="main" className="editor-scroll-area">
-              <PageTransition>{children}</PageTransition>
+              {children}
             </main>
             <TerminalPanel />
           </div>
