@@ -11,7 +11,12 @@ export default function HomeFilePage() {
   const otherDevelopmentWorks = projects.filter(
     (project) =>
       project.slug !== "euspace" &&
-      ["software", "web", "uiux", "graphic"].includes(project.categoryId),
+      (
+        project.categoryId === "software" ||
+        project.categoryId === "web" ||
+        project.categoryId === "uiux" ||
+        project.categoryId === "graphic"
+      ),
   );
 
   return (
@@ -38,14 +43,14 @@ export default function HomeFilePage() {
         />
       ) : null}
 
-      {/* ---- additional development works ---- */}
+      {/* ---- development ---- */}
       {otherDevelopmentWorks.length ? (
-        <section aria-label="Additional development projects">
-          <h2 className="eyebrow">additional development</h2>
+        <section aria-label="Development projects">
+          <h2 className="eyebrow">development</h2>
           <div className="hairline" />
           <WorksCarousel
             works={otherDevelopmentWorks.map((project) => slideFor(project))}
-            label="Additional development projects"
+            label="Development projects"
           />
         </section>
       ) : null}
