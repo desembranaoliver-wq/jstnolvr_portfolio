@@ -1,4 +1,3 @@
-
 import { worksToc } from "./works-toc";
 
 export type FileKind = "js" | "html" | "css" | "pdf";
@@ -26,6 +25,12 @@ const file = (
   href: string,
   kind: FileKind,
 ): EditorFile => ({ type: "file", label, path, href, kind });
+
+const folder = (
+  label: string,
+  path: string,
+  children: ExplorerNode[],
+): EditorFolder => ({ type: "folder", label, path, children });
 
 export const srcFiles: EditorFile[] = [
   file("src/home.js", "home.js", "/home", "js"),
@@ -89,8 +94,3 @@ const artFiles: EditorFile[] = [
 ];
 
 const designFiles: EditorFile[] = [
-  file(
-    "works/ui/ux designs/future design.css",
-    "future design.css",
-    "/works/designs/future",
-    "css",
