@@ -1,4 +1,4 @@
-import { worksToc } from "./works-toc";
+import { worksToc, workHref } from "./works-toc";
 
 export type FileKind = "js" | "html" | "css" | "pdf";
 
@@ -93,4 +93,4 @@ const artFiles: EditorFile[] = [
   ),
 ];
 
-const designFiles: EditorFile[] = [
+// UI/UX remains inside Development instead of appearing as a separate Explorer folder.
