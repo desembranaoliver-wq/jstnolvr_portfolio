@@ -444,7 +444,7 @@ const letsPlayProject: Project = {
       aspect: "landscape",
     },
   ],
-  links: [{ label: "https://artfriendgames.vercel.app/", href: "https://artfriendgames.vercel.app/" }],
+  links: [{ label: "artfriendgames.vercel.app", href: "https://artfriendgames.vercel.app/" }],
   featured: true,
   sections: [
     {
