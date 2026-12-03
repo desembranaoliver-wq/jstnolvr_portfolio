@@ -378,7 +378,7 @@ const jstnolvrProject: Project = {
       aspect: "landscape",
     },
   ],
-  links: [{ label: "https://oldbussinesspage.vercel.app/about.html", href: "https://oldbussinesspage.vercel.app/about.html" }],
+  links: [{ label: "oldbussinesspage.vercel.app", href: "https://oldbussinesspage.vercel.app/about.html" }],
   featured: true,
   sections: [
     {
