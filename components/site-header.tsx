@@ -1,20 +1,14 @@
-import Link from "next/link";
-import Image from "next/image";
-
 export function SiteHeader() {
   return (
     <header className="workspace-titlebar">
-      <Link href="/" className="workspace-titlebar__logo-link" aria-label="JSTN home">
-        <Image
-          className="workspace-titlebar__logo"
+      <span className="window-controls">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="https://raw.githubusercontent.com/desembranaoliver-wq/art-portfolio/refs/heads/main/olvrlogowhite.png"
-          alt="JSTN OLVR"
-          width={280}
-          height={80}
-          priority
-          sizes="160px"
+          alt="OLVR logo"
+          className="h-6 w-auto object-contain"
         />
-      </Link>
+      </span>
       <span className="workspace-titlebar__title">JSTN</span>
       <span className="workspace-titlebar__state">
         <span className="workspace-titlebar__pulse" /> PERSONAL WORKSPACE
