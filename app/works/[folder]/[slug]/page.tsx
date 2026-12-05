@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import {
+  getCategory,
+  getProject,
+} from "@/lib/content";
+import { worksToc } from "@/lib/works-toc";
+import { CollectionGallery, type CollectionItem } from "@/components/collection-gallery";
+import { ProjectCodeBox } from "@/components/project-codebox";
+
+// Each file scopes its accent to the matching data-project-slug attribute.
+import "@/app/works/projects/euspace/euspace.css";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return worksToc.map(({ folder, slug }) => ({ folder, slug }));
+}
+
+type ProjectRouteProps = {
+  params: Promise<{ folder: string; slug: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: ProjectRouteProps): Promise<Metadata> {
+  const { folder, slug } = await params;
+  const routeExists = worksToc.some(
+    (item) => item.folder === folder && item.slug === slug,
+  );
+  const project = routeExists ? getProject(slug) : undefined;
+
+  if (!project) return { title: "JSTN" };
+
+  return {
+    title: "JSTN",
+    ...(project.summary ? { description: project.summary } : {}),
+  };
+}
+
+export default async function ProjectPage({ params }: ProjectRouteProps) {
+  const { folder, slug } = await params;
+  const routeEntry = worksToc.find(
+    (item) => item.folder === folder && item.slug === slug,
+  );
+  const project = routeEntry ? getProject(slug) : undefined;
+
+  if (!project) notFound();
+
+  // Legacy artwork URLs now lead to their shared collection instead of
+  // opening an individual artwork detail page.
+  if (project.categoryId === "art") {
+    redirect(`/works/${folder}`);
+  }
+
+  const detailEntries = worksToc.filter(
+    (item) => getProject(item.slug)?.categoryId !== "art",
+  );
+  const routeIndex = detailEntries.findIndex(
+    (item) => item.folder === folder && item.slug === slug,
+  );
+  const category = getCategory(project.categoryId);
+  const previous = routeIndex > 0 ? detailEntries[routeIndex - 1] : undefined;
+  const next = routeIndex >= 0 && routeIndex < detailEntries.length - 1
+    ? detailEntries[routeIndex + 1]
+    : undefined;
+
+  return (
+    <article
+      className="project-page"
+      data-project-slug={`${folder}/${slug}`}
+    >
+      <header className="border-b border-line pb-7 pt-7 lg:pb-9">
+        <p className="eyebrow">
+          {category?.title ?? "Work"}
+          {project.subcategory ? ` / ${project.subcategory}` : ""}
+        </p>
+        <h1 className="project-title">{project.title}</h1>
+        {project.summary ? (
+          <p className="project-summary">{project.summary}</p>
+        ) : null}
+
+        <dl className="project-meta">
+          {project.role ? (
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+            </div>
+          ) : null}
+          {project.team ? (
+            <div>
+              <dt>Team</dt>
+              <dd>{project.team}</dd>
+            </div>
+          ) : null}
+          {project.year ? (
+            <div>
+              <dt>Year</dt>
+              <dd>{project.year}</dd>
+            </div>
+          ) : null}
+          {project.status ? (
+            <div>
+              <dt>Status</dt>
+              <dd>{project.status}</dd>
+            </div>
+          ) : null}
+        </dl>
+      </header>
+
+      {project.media?.length ? (
+        <CollectionGallery
+          title={`${project.title} / media`}
+          description="Browse the visual materials for this project. The selected image details update as the collection moves."
+          items={project.media.map((media, index) => ({
+            id: `${project.slug}-media-${index}`,
+            title: media.alt,
+            subtitle: project.title,
+            description: `${media.alt} — project media preview.`,
+            src: media.src,
+            alt: media.alt,
+            orientation: (media.aspect === "landscape" ? "landscape" : media.aspect === "square" ? "square" : "portrait") as CollectionItem["orientation"],
+            details: [
+              ...(project.year ? [{ label: "Year", value: project.year }] : []),
+              ...(project.role ? [{ label: "Role", value: project.role }] : []),
+              { label: "Project", value: project.title },
+            ],
+          }))}
+        />
+      ) : null}
+
+      {project.sections?.length ? (
+        <div className="project-sections">
+          {project.sections.map((section) => (
+            <section className="project-section" key={section.id}>
+              <h2>{section.title}</h2>
+              <ProjectCodeBox section={section} />
+            </section>
+          ))}
+        </div>
+      ) : null}
+
+      {project.tools?.length ? (
+        <section className="project-tools" aria-label="Tools and technologies">
+          <h2 className="eyebrow">Tools & technologies</h2>
+          <ul>
+            {project.tools.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {project.links?.length ? (
+        <section className="project-links" aria-label="Project links">
+          <h2 className="eyebrow">Project links</h2>
+          {project.links.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel={item.href.startsWith("http") ? "noreferrer noopener" : undefined}
+            >
+              {item.label} ↗
+            </a>
+          ))}
+        </section>
+      ) : null}
+
+      <nav className="project-pagination" aria-label="Adjacent works">
+        {previous ? (
+          <Link href={`/works/${previous.folder}/${previous.slug}`}>
+            ← {previous.label}
+          </Link>
+        ) : <span />}
+        {next ? (
+          <Link href={`/works/${next.folder}/${next.slug}`}>
+            {next.label} →
+          </Link>
+        ) : null}
+      </nav>
+    </article>
+  );
+}

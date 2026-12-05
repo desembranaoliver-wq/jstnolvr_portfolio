@@ -1,0 +1,5 @@
+/* works/projects/portraits/sans.css */
+
+.project-page[data-project-slug="portraits/sans"] .project-title {
+  color: #888;
+}
